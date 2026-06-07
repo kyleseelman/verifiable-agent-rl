@@ -1,0 +1,33 @@
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  device: cpu
+  dtype: bfloat16
+
+lora:
+  enabled: true
+  r: 8
+  alpha: 16
+  dropout: 0.05
+
+data:
+  sft_path: data/tasks/sft_demos.jsonl
+
+training:
+  output_dir: outputs/demo_sft
+  epochs: 1
+  batch_size: 1
+  grad_accum: 2
+  lr: 2.0e-4
+  max_length: 1024
+  logging_steps: 1
+  save_steps: 4
+  bf16: true
+  report_to: none
+
+visual:
+  enabled: true
+  dir: outputs/demo_sft/viz
+  eval_path: data/tasks/eval.jsonl
+  num_tasks: 2
+  max_new_tokens: 512
+  run_on_start: false

@@ -1,0 +1,39 @@
+model:
+  name: Qwen/Qwen2.5-3B-Instruct
+  adapter_path: outputs/sft/final  # set null to train LoRA from scratch
+  dtype: bfloat16
+
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+
+data:
+  train_path: data/tasks/train.jsonl
+
+rewards:
+  mode: composite  # success | format | composite
+
+training:
+  output_dir: outputs/grpo
+  epochs: 1
+  batch_size: 1
+  grad_accum: 8
+  num_generations: 4
+  max_completion_length: 1024
+  lr: 5.0e-6
+  beta: 0.04
+  temperature: 0.8
+  logging_steps: 5
+  save_steps: 50
+  bf16: true
+  report_to: none
+
+visual:
+  enabled: true
+  dir: outputs/grpo/viz
+  eval_path: data/tasks/eval.jsonl
+  num_tasks: 4
+  max_new_tokens: 1024
+  run_on_start: true

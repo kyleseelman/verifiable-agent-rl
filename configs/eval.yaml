@@ -1,0 +1,9 @@
+model:
+  path: outputs/grpo/final
+  dtype: bfloat16
+
+data:
+  eval_path: data/tasks/eval.jsonl
+
+eval:
+  max_new_tokens: 1024
